@@ -1,6 +1,14 @@
-# LogLens - find all your log problems fast
+# LogLens 
 
-LogLens is a really simple program that tells you what's happening in your logs. It is useful for developers, IT staff, customers, and anybody who has a computer. You don't really need to know anything about log files to get started. It finds problems in your files, so you can use it to make decisions about your system. Your data is always 100% secure.
+LogLens is a local command-line Python script that counts records in CSV log files by severity level. It is designed for undergraduate computing students and technical interns who need a quick way to inspect log exports without modifying files or sending data over a network.
+
+# What LogLens Does
+
+- **Counts records by severity level:** Filters CSV log entries by `INFO`, `WARN`, or `ERROR`, or counts every record when no level is specified.
+- **Keeps input files unchanged:** Reads your CSV file without editing, repairing, or rewriting its contents.
+- **Runs locally:** Processes all log data on your machine and never uploads, transmits, or stores files externally.
+
+LogLens is a record-counting tool. It does not diagnose system failures or fix malformed log files.
 
 ## Requirements and things
 
