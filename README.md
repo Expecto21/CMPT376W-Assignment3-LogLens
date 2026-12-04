@@ -28,3 +28,76 @@ For full setup, environment checks, and troubleshooting steps, see the [Installa
 │   └── INSTALL.md         # Step-by-step setup and troubleshooting guide
 ├── loglens.py             # Main command-line script
 └── README.md              # Project overview and quick reference
+```
+
+## Quick Start
+
+1. Download or clone this repository to your computer.
+2. Open a terminal and move into the repository root folder (the directory containing `loglens.py`).
+3. Run LogLens with the sample log file:
+
+```bash
+python loglens.py --file data/sample_logs.csv --level ERROR
+```
+
+Expected output:
+
+```text
+Records matching ERROR: 2
+```
+
+Depending on your system setup, you may need to use `python3` or `py` instead of `python`.
+
+## Command-Line Options
+
+Run all commands from the repository root directory:
+
+| Option | Required | Description | Valid Values |
+| :--- | :--- | :--- | :--- |
+| `--file` | Yes | Path to the input CSV log file | Any valid CSV file path (e.g., `data/sample_logs.csv`) |
+| `--level` | No | Filters records by severity level; counts all records if omitted | `INFO`, `WARN`, `ERROR` (uppercase) |
+| `--help` | No | Displays command-line usage and option details | None |
+
+### Additional Examples
+
+Count all records in the sample dataset by omitting `--level`:
+
+```bash
+python loglens.py --file data/sample_logs.csv
+```
+
+Expected output:
+
+```text
+Records matching ALL: 6
+```
+
+Display command-line help:
+
+```bash
+python loglens.py --help
+```
+
+## Input CSV Format
+
+Your input file must be a `.csv` file with the following exact column headers in the first row:
+
+- `timestamp`: Date and time of the log entry
+- `level`: Severity level (`INFO`, `WARN`, or `ERROR`)
+- `message`: Description of the log event
+
+Example (`data/sample_logs.csv`):
+
+```csv
+timestamp,level,message
+2026-11-01T08:15:00Z,INFO,Service started
+2026-11-01T08:17:22Z,ERROR,Database connection timed out
+```
+
+## Reporting Issues
+
+If you run into a problem:
+
+1. Check the troubleshooting table in [docs/INSTALL.md](docs/INSTALL.md#5-troubleshooting).
+2. If the issue is not resolved, open an issue in this repository with the command you ran, the error message, and your Python version.
+3. **Do not post private or sensitive log files publicly.** Share only a short description of the issue and a minimal, sanitized CSV example.
